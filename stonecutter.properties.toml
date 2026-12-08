@@ -2,7 +2,7 @@
 mod.id = "kartoneks_paperdoll"
 mod.name = "Kartoneks Paperdoll"
 mod.group = "org.ayamemc.ayamepaperdoll"
-mod.version = "4.8.0"
+mod.version = "4.9.0"
 # File names of the jars: kartoneks-paperdoll-<loader>-<version>+<minecraft>.jar
 mod.archives_name = "kartoneks-paperdoll"
 
@@ -228,3 +228,16 @@ deps.neoforge = "26.3.0.95"
 mod.mc_releases = ["26.3"]
 mod.mc_compat = "[26.3]"
 deps.forge = "26.3-66.0.13"
+
+[fabric."26.4.x"]
+mod.mc_releases = ["26.4"]
+mod.mc_compat = "~26.4"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19.7"
+deps.fabric_api = "0.169.2+26.4"
+deps.modmenu = "22.0.0-beta.2"
+
+[neoforge."26.4.x"]
+mod.mc_releases = ["26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neoforge = "26.4.0.0-beta"

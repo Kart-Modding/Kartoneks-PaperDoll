@@ -41,8 +41,8 @@ stonecutter {
          *
          * Quilt has no node of its own: Quilt Loader runs the Fabric jar.
          */
-        fun match(project: String, version: String = project) {
-            for (loader in listOf("fabric", "neoforge", "forge")) {
+        fun match(project: String, version: String = project, loaders: List<String> = listOf("fabric", "neoforge", "forge")) {
+            for (loader in loaders) {
                 version("$project-$loader", version).buildscript("build.$loader.gradle.kts")
             }
         }
@@ -52,6 +52,8 @@ stonecutter {
         match("26.1.x", version = "26.1")
         match("26.2.x", version = "26.2")
         match("26.3.x", version = "26.3")
+        // No Forge release for 26.4 yet
+        match("26.4.x", version = "26.4", loaders = listOf("fabric", "neoforge"))
         vcsVersion = "26.3.x-fabric"
     }
 }
