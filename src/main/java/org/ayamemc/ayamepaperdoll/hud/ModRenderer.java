@@ -68,8 +68,14 @@ import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 //?}
 //? if >=26.3 {
 import net.minecraft.client.renderer.GameRenderer;
+//?}
+//? if >=26.3 && <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPassLayouts;
+*///?}
 //? if >=26.2 {
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeStorage;
@@ -389,7 +395,12 @@ public class ModRenderer extends PictureInPictureRenderer<ModRenderState> {
 
         try (
             FeatureRenderDispatcher.PreparedFrame frame = featureRenderDispatcher.prepareFrame(this.submitNodeStorage);
+            //? if >=26.3 && <26.4 {
             RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Picture in picture", this.textureView, Optional.empty(), this.depthTextureView, OptionalDouble.empty());
+            //?}
+            //? if >=26.4 {
+            /*RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Picture in picture", RenderPassLayouts.COLOR_DEPTH, this.textureView, this.depthTextureView);
+            *///?}
         ) {
             RenderSystem.bindDefaultUniforms(renderPass);
             FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
@@ -438,7 +449,12 @@ public class ModRenderer extends PictureInPictureRenderer<ModRenderState> {
         //? if >=26.3 {
         guiRenderState.addBlitToCurrentLayer(
 			new BlitRenderState(
+				//? if >=26.3 && <26.4 {
 				RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+				//?}
+				//? if >=26.4 {
+				/*GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
+				*///?}
 				TextureSetup.singleTexture(this.textureView, RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST)),
 				renderState.pose(),
 				renderState.x0(),

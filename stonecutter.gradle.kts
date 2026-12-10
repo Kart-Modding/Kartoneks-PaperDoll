@@ -1,3 +1,11 @@
+// Forge's Jar-in-Jar plugin (net.minecraftforge.jarjar) uses Maven's version classes without
+// declaring them and expects Gradle to provide them, which Gradle 9.8 no longer does for every
+// node. On the root classpath they are visible to every node's plugins.
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath("org.apache.maven:maven-artifact:3.8.8") }
+}
+
 plugins {
     id("dev.kikugie.stonecutter")
 }

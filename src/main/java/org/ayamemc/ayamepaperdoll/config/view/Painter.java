@@ -39,9 +39,12 @@ public final class Painter implements Renderable {
     }
 
     @Override
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
     //?}
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+    *///?}
     //? if <26.1 {
     /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
     *///?}

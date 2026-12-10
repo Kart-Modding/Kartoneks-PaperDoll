@@ -22,9 +22,12 @@ package org.ayamemc.ayamepaperdoll.mixin.retexture;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-//? if >=26.3 {
+//? if >=26.3 && <26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?}
 //? if >=1.21.6 && <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 *///?}
@@ -57,9 +60,12 @@ public abstract class AbstractButtonMixin {
     //? if >=26.1 {
     @WrapOperation(method = "extractDefaultSprite", at = {
     //?}
-            //? if >=26.3 {
+            //? if >=26.3 && <26.4 {
             @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V")
             //?}
+            //? if >=26.4 {
+            /*@At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIII)V")
+            *///?}
             //? if >=26.1 && <26.3 {
             /*@At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V")
             *///?}
@@ -80,9 +86,12 @@ public abstract class AbstractButtonMixin {
             /*@At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIII)V")
             *///?}
     })
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     public void drawTransparentTextFieldTexture(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, int color, Operation<Void> original) {
     //?}
+    //? if >=26.4 {
+    /*public void drawTransparentTextFieldTexture(GuiGraphicsExtractor instance, GuiPipeline renderPipeline, Identifier location, int x, int y, int width, int height, int color, Operation<Void> original) {
+    *///?}
     //? if >=1.21.11 && <26.1 {
     /*public void drawTransparentTextFieldTexture(GuiGraphics instance, RenderPipeline renderPipeline, Identifier Identifier, int i, int j, int k, int l, int m, Operation<Void> original) {
     *///?}

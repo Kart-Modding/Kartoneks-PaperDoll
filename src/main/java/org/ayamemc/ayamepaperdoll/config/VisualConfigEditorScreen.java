@@ -59,9 +59,14 @@ public class VisualConfigEditorScreen extends Screen {
     }
 
     @Override
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
     //?}
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+        float a = graphics.partialTicks();
+    *///?}
     //? if <26.1 {
     /*public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
     *///?}
@@ -245,9 +250,12 @@ public class VisualConfigEditorScreen extends Screen {
     //? if >=1.21.9 {
     @Override
     //?}
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
     //?}
+    //? if >=26.4 {
+    /*public void extractBackground(GuiGraphicsExtractor graphics) {
+    *///?}
     //? if >=1.21.9 && <26.1 {
     /*public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
     *///?}

@@ -384,9 +384,12 @@ public class ConfigWidgetRegistry {
         }
 
         @Override
-        //? if >=26.1 {
+        //? if >=26.1 && <26.4 {
         public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
         //?}
+        //? if >=26.4 {
+        /*public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+        *///?}
         //? if >=1.21.9 && <26.1 {
         /*public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
         *///?}
@@ -395,11 +398,16 @@ public class ConfigWidgetRegistry {
             reset.setPosition(getContentX() + getContentWidth() - reset.getWidth(), getContentY());
             placeWidgets(getContentX() + getContentWidth(), getContentY());
             //?}
-            //? if >=26.1 {
+            //? if >=26.1 && <26.4 {
             for (var widget : widgets) widget.extractRenderState(graphics, mouseX, mouseY, a);
             reset.extractRenderState(graphics, mouseX, mouseY, a);
             label.extractRenderState(graphics, mouseX, mouseY, a);
             //?}
+            //? if >=26.4 {
+            /*for (var widget : widgets) widget.extractRenderState(graphics);
+            reset.extractRenderState(graphics);
+            label.extractRenderState(graphics);
+            *///?}
             //? if >=1.21.9 && <26.1 {
             /*for (var widget : widgets) widget.render(guiGraphics, mouseX, mouseY, tickDelta);
             reset.render(guiGraphics, mouseX, mouseY, tickDelta);

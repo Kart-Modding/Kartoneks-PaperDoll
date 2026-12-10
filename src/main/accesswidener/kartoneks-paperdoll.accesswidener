@@ -29,3 +29,7 @@ accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer de
 accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer textureView Lcom/mojang/renderpearl/api/textures/GpuTextureView;
 accessible field net/minecraft/client/gui/render/pip/PictureInPictureRenderer depthTextureView Lcom/mojang/renderpearl/api/textures/GpuTextureView;
 accessible field net/minecraft/client/renderer/GameRenderer useUiLightmap Z
+
+# @since 26.4
+accessible field net/minecraft/client/gui/screens/Screen renderables Ljava/util/List;
+accessible field net/minecraft/client/gui/components/AbstractWidget visible Z

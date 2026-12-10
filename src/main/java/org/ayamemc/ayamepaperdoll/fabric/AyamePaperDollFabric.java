@@ -57,6 +57,9 @@ import org.ayamemc.ayamepaperdoll.handler.EventHandler;
 //? if fabric && >=1.21.6 {
 import org.ayamemc.ayamepaperdoll.hud.ModRenderer;
 //?}
+//? if fabric && >=26.4 {
+/*import net.minecraft.client.Minecraft;
+*///?}
 //? if fabric {
 
 public class AyamePaperDollFabric implements ClientModInitializer {
@@ -86,8 +89,13 @@ public class AyamePaperDollFabric implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.MISC_OVERLAYS,
                 AyamePaperDoll.path("renderer_layer_after_misc_overlays"),
+        //?}
+        //? if fabric && >=1.21.6 && <26.4 {
                 EventHandler::renderPaperDoll
         //?}
+        //? if fabric && >=26.4 {
+                /*graphics -> EventHandler.renderPaperDoll(graphics, Minecraft.getInstance().getDeltaTracker())
+        *///?}
         //? if fabric && >=1.21.4 && <1.21.6 {
         /*HudLayerRegistrationCallback.EVENT.register(layeredDrawer ->
                 layeredDrawer.attachLayerAfter(

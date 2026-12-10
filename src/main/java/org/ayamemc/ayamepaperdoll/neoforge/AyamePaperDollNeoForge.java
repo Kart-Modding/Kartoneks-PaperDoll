@@ -123,9 +123,13 @@ public final class AyamePaperDollNeoForge {
     //? if neoforge && <1.21.4 {
     /*private static void renderPaperDoll(RenderGuiEvent.Post event) {
     *///?}
-        //? if neoforge && >=26.1 {
+        //? if neoforge && >=26.1 && <26.4 {
         /*final var guiGraphics = event.getGuiGraphics();
         final var partialTick = event.getPartialTick();
+        *///?}
+        //? if neoforge && >=26.4 {
+        /*final var guiGraphics = event.getGuiGraphics();
+        final var partialTick = guiGraphics.deltaTracker();
         *///?}
         //? if neoforge && <26.1 {
         /*final GuiGraphics guiGraphics = event.getGuiGraphics();

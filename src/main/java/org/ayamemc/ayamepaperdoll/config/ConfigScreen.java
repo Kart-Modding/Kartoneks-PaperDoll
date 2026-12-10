@@ -177,8 +177,8 @@ public class ConfigScreen extends Screen {
         listTop = HEADER + 24;
         listBottom = this.height - FOOTER;
 
-        addRenderableOnly(new Painter(this::paintBase));
-        addRenderableOnly(new Painter(this::paintPreview));
+        addPainter(this::paintBase);
+        addPainter(this::paintPreview);
         addLeftButtons();
 
         searchBox = new TextBox(listX + 5, HEADER + 4, listWidth - 10, 16);
@@ -200,12 +200,22 @@ public class ConfigScreen extends Screen {
         addRenderableWidget(button(this.width - 214, this.height - 25, 104, text("reset_all"), this::confirmReset));
         addRenderableWidget(button(this.width - 106, this.height - 25, 100, text("done"), this::onClose));
 
-        addRenderableOnly(new Painter(this::beginList));
+        addPainter(this::beginList);
         rows.clear();
         buildRows();
         placeRows();
-        addRenderableOnly(new Painter(this::endList));
+        addPainter(this::endList);
         refresh();
+    }
+
+    private void addPainter(java.util.function.Consumer<Canvas> action) {
+        //? if <26.4 {
+        addRenderableOnly(new Painter(action));
+        //?}
+        //? if >=26.4 {
+        /*// 26.4 dropped addRenderableOnly; the access widener opens the list it added to
+        renderables.add(new Painter(action));
+        *///?}
     }
 
     /** Corner presets and the visual editor button, under the preview. */
@@ -770,12 +780,18 @@ public class ConfigScreen extends Screen {
         return this.minecraft.level != null && CONFIGS.disableConfigScreenBlur.getValue();
     }
 
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         if (!keepWorldVisible()) super.extractBackground(graphics, mouseX, mouseY, delta);
     }
     //?}
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        if (!keepWorldVisible()) super.extractBackground(graphics);
+    }
+    *///?}
     //? if <26.1 {
     /*@Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {

@@ -1,6 +1,6 @@
 name: Build
 
-# Builds the mod for every Minecraft version (1.21.1 - 26.3) on Fabric (also runs on Quilt),
+# Builds the mod for every Minecraft version (1.21.1 - 26.4) on Fabric (also runs on Quilt),
 # NeoForge and Forge: one job per loader, every version in it. Publishing a GitHub release
 # attaches all the jars to it. A push to main that changes mod.version also uploads the jars
 # to Modrinth and CurseForge and creates a GitHub release (tag v<mod.version>) with the jars.

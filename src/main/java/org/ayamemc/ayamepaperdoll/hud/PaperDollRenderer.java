@@ -154,6 +154,19 @@ public class PaperDollRenderer {
         return instance;
     }
 
+    // Same as Mth.clamp, which 26.4 removed
+    private static int clamp(int value, int min, int max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
+    private static float clamp(float value, float min, float max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
+    private static double clamp(double value, double min, double max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
     @SuppressWarnings("resource")
     private static int getLight(Entity entity, float tickDelta) {
         if (CONFIGS.useWorldLight.getValue()) {
@@ -161,8 +174,8 @@ public class PaperDollRenderer {
             int blockLight = world.getBrightness(LightLayer.BLOCK, BlockPos.containing(entity.getEyePosition(tickDelta)));
             int skyLight = world.getBrightness(LightLayer.SKY, BlockPos.containing(entity.getEyePosition(tickDelta)));
             int min = CONFIGS.worldLightMin.getValue();
-            blockLight = Mth.clamp(blockLight, min, 15);
-            skyLight = Mth.clamp(skyLight, min, 15);
+            blockLight = clamp(blockLight, min, 15);
+            skyLight = clamp(skyLight, min, 15);
             //? if >=26.1 {
             return LightCoordsUtil.pack(blockLight, skyLight);
             //?}
@@ -180,7 +193,7 @@ public class PaperDollRenderer {
 
     private static float getFallFlyingLeaning(LivingEntity entity, float partialTicks) {
         float ticks = partialTicks + entity.getFallFlyingTicks();
-        return Mth.clamp(ticks * ticks / 100f, 0f, 1f);
+        return clamp(ticks * ticks / 100f, 0f, 1f);
     }
 
     public static boolean shouldLockRotationYaw() {
@@ -408,11 +421,11 @@ public class PaperDollRenderer {
         final double bodyYaw = CONFIGS.bodyYaw.getValue(), bodyYawRange = CONFIGS.bodyYawRange.getValue();
         final double pitch = CONFIGS.pitch.getValue(), pitchRange = CONFIGS.pitchRange.getValue();
         // #30: wrap first, or a turned head sits outside the range and gets clamped to its edge
-        final float headClamp = (float) Mth.clamp(Mth.wrapDegrees(headLerp), headYaw - headYawRange, headYaw + headYawRange);
+        final float headClamp = (float) clamp(Mth.wrapDegrees(headLerp), headYaw - headYawRange, headYaw + headYawRange);
         final float bodyLerp = Mth.lerp(partialTicks, targetEntity.yBodyRotO, targetEntity.yBodyRot);
         final float diff = headLerp - bodyLerp;
-        final float bodyClamp = (float) Mth.clamp(Mth.wrapDegrees(headClamp - diff), bodyYaw - bodyYawRange, bodyYaw + bodyYawRange);
-        final float pitchClamp = (float) (Mth.clamp(Mth.lerp(partialTicks, targetEntity.xRotO, targetEntity.getXRot()), -pitchRange, pitchRange) + pitch);
+        final float bodyClamp = (float) clamp(Mth.wrapDegrees(headClamp - diff), bodyYaw - bodyYawRange, bodyYaw + bodyYawRange);
+        final float pitchClamp = (float) (clamp(Mth.lerp(partialTicks, targetEntity.xRotO, targetEntity.getXRot()), -pitchRange, pitchRange) + pitch);
         final RotationMode rotationMode = CONFIGS.rotationMode.getValue();
 
         // 头部锁定
