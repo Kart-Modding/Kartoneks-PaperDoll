@@ -2,8 +2,9 @@ name: Build
 
 # Builds the mod for every Minecraft version (1.21.1 - 26.4) on Fabric (also runs on Quilt),
 # NeoForge and Forge: one job per loader, every version in it. Publishing a GitHub release
-# attaches all the jars to it. A push to main that changes mod.version also uploads the jars
-# to Modrinth and CurseForge and creates a GitHub release (tag v<mod.version>) with the jars.
+# attaches all the jars to it, and uploads them to Modrinth and CurseForge when its tag is
+# v<mod.version>. A push to main that changes mod.version also uploads the jars to Modrinth
+# and CurseForge and creates a GitHub release (tag v<mod.version>) with the jars.
 on:
   push:
     branches: [ "**" ]
@@ -66,31 +67,47 @@ jobs:
           path: build/libs/*/*.jar
           if-no-files-found: error
 
-      - name: Check whether mod.version changed
+      # Publishing happens on a push to main that changes mod.version, or when a GitHub release
+      # named v<mod.version> is published (to release a version whose own push didn't build)
+      - name: Check whether to publish
         id: version
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'release'
         env:
           BEFORE: ${{ github.event.before }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_NOTES: ${{ github.event.release.body }}
         run: |
           read_version() { sed -n 's/^mod\.version *= *"\(.*\)"/\1/p'; }
           current=$(read_version < stonecutter.properties.toml)
-          previous=$(git show "$BEFORE:stonecutter.properties.toml" 2>/dev/null | read_version || true)
-          echo "Version: '$previous' -> '$current'"
-          if [ -n "$current" ] && [ "$current" != "$previous" ]; then
+          if [ -n "$RELEASE_TAG" ]; then
+            if [ -z "$current" ] || [ "$RELEASE_TAG" != "v$current" ]; then
+              echo "Release $RELEASE_TAG doesn't match mod.version '$current': only attaching jars"
+              exit 0
+            fi
+            echo "Release $RELEASE_TAG: publishing $current"
+            changelog="$RELEASE_NOTES"
+            if [ -z "$changelog" ]; then
+              last=$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_SHA^" 2>/dev/null || true)
+              changelog=$(git log --no-merges --format='- %s' "${last:+$last..}$GITHUB_SHA" 2>/dev/null || echo "- Version $current")
+            fi
+          else
+            previous=$(git show "$BEFORE:stonecutter.properties.toml" 2>/dev/null | read_version || true)
+            echo "Version: '$previous' -> '$current'"
+            [ -n "$current" ] && [ "$current" != "$previous" ] || exit 0
             changelog=$(git log --no-merges --format='- %s' "$BEFORE..$GITHUB_SHA" 2>/dev/null || echo "- Version $current")
-            {
-              echo "changed=true"
-              echo "version=$current"
-              echo "changelog<<CHANGELOG_EOF"
-              echo "$changelog"
-              echo "CHANGELOG_EOF"
-            } >> "$GITHUB_OUTPUT"
-            {
-              echo "PUBLISH_CHANGELOG<<CHANGELOG_EOF"
-              echo "$changelog"
-              echo "CHANGELOG_EOF"
-            } >> "$GITHUB_ENV"
           fi
+          {
+            echo "changed=true"
+            echo "version=$current"
+            echo "changelog<<CHANGELOG_EOF"
+            echo "$changelog"
+            echo "CHANGELOG_EOF"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "PUBLISH_CHANGELOG<<CHANGELOG_EOF"
+            echo "$changelog"
+            echo "CHANGELOG_EOF"
+          } >> "$GITHUB_ENV"
 
       # Tokens are repository secrets: GitHub masks them in logs and never hands them to pull requests from forks
       - name: Publish to Modrinth and CurseForge
